@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hadiah Untuk Kamu ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#fff0f5,#ffe4e1);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    overflow-x:hidden;
+    padding:20px;
+}
+
+.container{
+    max-width:900px;
+}
+
+h1{
+    font-family:'Dancing Script',cursive;
+    color:#ff4d6d;
+    font-size:3rem;
+}
+
+.gift{
+    font-size:120px;
+    animation:goyang 1s infinite;
+}
+
+@keyframes goyang{
+    0%{transform:rotate(-8deg);}
+    50%{transform:rotate(8deg);}
+    100%{transform:rotate(-8deg);}
+}
+
+.btn{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:#ff4d6d;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.hidden{
+    display:none;
+}
+
+.gallery{
+    margin-top:20px;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+}
+
+.gallery img{
+    width:160px;
+    height:160px;
+    object-fit:cover;
+    border-radius:20px;
+    padding:8px;
+    background:white;
+    box-shadow:0 5px 15px rgba(0,0,0,0.15);
+    transition:0.3s;
+}
+
+.gallery img:hover{
+    transform:scale(1.05);
+}
+
+.message{
+    background:white;
+    margin-top:25px;
+    padding:25px;
+    border-radius:25px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    line-height:1.8;
+}
+
+.final{
+    margin-top:25px;
+    font-size:1.4rem;
+    color:#ff4d6d;
+}
+
+.heart{
+    position:fixed;
+    top:-10px;
+    color:#ff4d6d;
+    animation:fall linear forwards;
+    z-index:999;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh);
+    }
+}
+
+</style>
+</head>
+<body>
+
+<audio id="musik" loop>
+    <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+    <div id="awal">
+        <div class="gift">🎁</div>
+
+        <h1>Hadiah Untuk Kamu</h1>
+
+        <p>
+            Aku punya sesuatu buat kamu ✨
+        </p>
+
+        <button class="btn" onclick="bukaHadiah()">
+            Buka Hadiah 🎁
+        </button>
+    </div>
+
+    <div id="isi" class="hidden">
+
+        <h1>Taraaa! ❤️</h1>
+
+        <div class="gallery">
+            <img src="foto1.jpeg">
+            <img src="foto2.jpeg">
+            <img src="foto3.jpeg">
+            <img src="foto4.jpeg">
+            <img src="foto5.jpeg">
+        </div>
+
+        <div class="message">
+
+            <p>
+            Hai sayang ❤️
+            <br><br>
+
+            Makasih ya udah hadir di hidupku.
+
+            Makasih karena selalu menjadi seseorang yang
+            bisa bikin hari-hariku terasa lebih berwarna. ✨
+
+            <br><br>
+
+            Mungkin aku ngga selalu sempurna,
+            mungkin aku juga sering bikin kamu kesel
+
+            Tapi aku selalu bersyukur karena bisa kenal kamu.
+
+            <br><br>
+
+            Semoga semua impianmu tercapai,
+            semoga kamu selalu sehat,
+            dan semoga kebahagiaan selalu menyertaimu.
+
+            <br><br>
+
+            Kalau suatu hari kamu capek,
+            jangan lupa kalau ada seseorang yang selalu
+            mendoakan yang terbaik buat kamu. 🤍
+
+            <br><br>
+
+            Aku ngga punya sesuatu yg mahal,
+            tapi aku punya doa,
+            perhatian,
+            dan rasa sayang yang tulus buat kamu. ❤️
+            </p>
+
+        </div>
+
+        <button class="btn" onclick="hadiahTerakhir()">
+            Gift Terakhir 🎁
+        </button>
+
+        <div id="final" class="final hidden">
+            ❤️ Dari semua hadiah di dunia,
+            aku paling bersyukur karena pernah dipertemukan dengan kamu. ❤️
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function bukaHadiah(){
+    document.getElementById("awal").style.display="none";
+    document.getElementById("isi").classList.remove("hidden");
+    document.getElemenById("musik").play();
+}
+
+function hadiahTerakhir(){
+    document.getElementById("final").classList.remove("hidden");
+}
+
+function hati(){
+
+    const heart=document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML="❤️";
+
+    heart.style.left=Math.random()*100+"vw";
+
+    heart.style.fontSize=(Math.random()*20+15)+"px";
+
+    heart.style.animationDuration=(Math.random()*3+3)+"s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },6000);
+}
+
+setInterval(hati,300);
+
+</script>
+
+</body>
+</html>
